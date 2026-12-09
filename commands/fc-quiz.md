@@ -10,7 +10,7 @@ Quiz the user on deck "$ARGUMENTS" (if empty, quiz across all decks due today).
 python3 scripts/srs.py due "<deck-or-empty>"
 ```
 
-This returns JSON with `due`, `hint`, `last` already filtered to cards due today or overdue, sorted so the longest-overdue / newest cards come first. If the list is empty, tell the user there's nothing due right now (mention total card count via `/flashcards-list` if useful) and stop.
+This returns JSON with `due`, `hint`, `last` already filtered to cards due today or overdue, sorted so the longest-overdue / newest cards come first. If the list is empty, tell the user there's nothing due right now (mention total card count via `/fc-list` if useful) and stop.
 
 2. For each due card, one at a time:
    - Show only the question. Do not reveal the answer or hint yet.
@@ -32,4 +32,4 @@ This returns JSON with `due`, `hint`, `last` already filtered to cards due today
      ```
 
 3. After each card, continue to the next due card automatically. Let the user quit early at any point (e.g. "stop", "that's enough").
-4. At the end of the session, summarize: cards reviewed, rough accuracy, and mention they can check `/flashcards-trend` to see progress over time.
+4. At the end of the session, summarize: cards reviewed, rough accuracy, and mention they can check `/fc-trend` to see progress over time.

@@ -2,7 +2,7 @@
 description: Add one or more flashcards to a deck
 ---
 
-The user wants to add flashcards to deck "$ARGUMENTS" (if no deck name was given, ask which deck, or offer to create one with `/flashcards-new-deck` if none exist — check with `python3 scripts/srs.py list`).
+The user wants to add flashcards to deck "$ARGUMENTS" (if no deck name was given, ask which deck, or offer to create one with `/fc-new-deck` if none exist — check with `python3 scripts/srs.py list`).
 
 For each card:
 1. Ask the user for the question and answer. Also ask if they want an optional hint (a short nudge shown before the answer is revealed during quizzing) — this is optional, don't force it.

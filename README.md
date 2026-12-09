@@ -1,15 +1,16 @@
-# flashcards
+# flashcards-plugin
 
-A git-native flashcard system for Claude Code. No accounts, no database, no server —
-everything is plain markdown and JSON under a `.flashcards/` folder in your project.
+- Write flashcards as markdown or add them to a deck with `/flashcard-add <deck>`
+- Stored as plain markdown in `.flashcards/` folder in your project.
+- Test yourself with spaced repetition.
 
 ## Commands
 
-- `/flashcard-new-deck <name>` — create a deck
-- `/flashcard-add <deck>` — add cards conversationally
-- `/flashcard-quiz [deck]` — spaced-repetition quiz (again/hard/good/easy, with a % similarity check against your typed answer)
-- `/flashcard-list` — list decks with total/due counts
-- `/flashcard-results [deck]` — ASCII chart of accuracy, review volume, ease, or hint usage over time
+- `/flashcard-new-deck <name>` - create a deck
+- `/flashcard-add <deck>` - add cards
+- `/flashcard-quiz [deck]` - spaced-repetition quiz
+- `/flashcard-list` - list decks with counts
+- `/flashcard-results [deck]` - View results over time
 
 ## Card format
 
@@ -26,5 +27,5 @@ The `H:` hint line is optional.
 
 ## Under the hood
 
-- `scripts/srs.py` — SM-2 scheduling, no external dependencies. Per-card state lives in `.flashcards/state/<topic>.json`; every review is logged to `.flashcards/state/review_log.jsonl`.
-- `scripts/chart.py` — renders `srs.py results` output as an ASCII chart: `srs.py results spanish | chart.py --metric accuracy|reviews|avg_ease|hint_rate`
+- `scripts/srs.py` - SM-2 scheduling, no external dependencies. Per-card state lives in `.flashcards/state/<topic>.json`; every review is logged to `.flashcards/state/review_log.jsonl`.
+- `scripts/chart.py` - renders `srs.py results` output as an ASCII chart: `srs.py results spanish | chart.py --metric accuracy|reviews|avg_ease|hint_rate`

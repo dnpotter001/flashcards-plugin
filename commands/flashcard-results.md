@@ -5,7 +5,7 @@ description: Show spaced-repetition progress over time (accuracy, volume, ease) 
 Run:
 
 ```
-python3 scripts/srs.py trend "$ARGUMENTS" | python3 scripts/chart.py
+python3 scripts/srs.py results "$ARGUMENTS" | python3 scripts/chart.py
 ```
 
 (`$ARGUMENTS` is the deck name, or leave empty for all decks combined.)

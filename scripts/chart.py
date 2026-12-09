@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Render an ASCII bar chart from flashcard trend JSON.
+"""Render an ASCII bar chart from flashcard results JSON.
 
-Standard input structure (what `srs.py trend` prints):
+Standard input structure (what `srs.py results` prints):
 
     {"days": [{"date": "2026-12-01", "reviews": 5, "accuracy": 80.0, "avg_ease": 2.4}, ...]}
 
 Usage:
-    python3 scripts/srs.py trend <deck> | python3 scripts/chart.py
+    python3 scripts/srs.py results <deck> | python3 scripts/chart.py
     python3 scripts/chart.py --file results.json
     python3 scripts/chart.py --file results.json --metric reviews
 """
@@ -64,7 +64,7 @@ def main():
     raw = open(args.file).read() if args.file else sys.stdin.read()
     data = json.loads(raw)
     days = data.get("days", [])
-    title = f"{args.metric} trend ({len(days)} day(s))"
+    title = f"{args.metric} results ({len(days)} day(s))"
     render(days, args.metric, title)
 
 

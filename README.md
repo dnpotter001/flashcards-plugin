@@ -39,11 +39,11 @@ The `H:` hint line is optional.
 - `/flashcard-add <deck>` — add cards conversationally
 - `/flashcard-quiz [deck]` — run a spaced-repetition quiz session (grades: again/hard/good/easy, with a % similarity check against your typed answer)
 - `/flashcard-list` — list decks with total/due counts
-- `/flashcard-trend [deck]` — see an ASCII chart of accuracy and review volume over time
+- `/flashcard-results [deck]` — see an ASCII chart of accuracy and review volume over time
 
 ## Trend data
 
-`scripts/srs.py trend [deck]` prints a standard-structure JSON results file:
+`scripts/srs.py results [deck]` prints a standard-structure JSON results file:
 
 ```json
 {"days": [{"date": "2026-12-08", "reviews": 5, "accuracy": 80.0, "avg_ease": 2.5, "hints_used": 1, "hint_rate": 20.0}, ...]}
@@ -54,9 +54,9 @@ The `H:` hint line is optional.
 Pipe it into `scripts/chart.py` (or save it and pass `--file`) to render it as an ASCII bar chart:
 
 ```
-python3 scripts/srs.py trend spanish | python3 scripts/chart.py
-python3 scripts/srs.py trend spanish | python3 scripts/chart.py --metric reviews
-python3 scripts/srs.py trend spanish | python3 scripts/chart.py --metric hint_rate
+python3 scripts/srs.py results spanish | python3 scripts/chart.py
+python3 scripts/srs.py results spanish | python3 scripts/chart.py --metric reviews
+python3 scripts/srs.py results spanish | python3 scripts/chart.py --metric hint_rate
 ```
 
 ## Scheduling

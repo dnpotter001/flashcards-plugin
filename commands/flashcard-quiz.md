@@ -32,4 +32,4 @@ This returns JSON with `due`, `hint`, `last` already filtered to cards due today
      ```
 
 3. After each card, continue to the next due card automatically. Let the user quit early at any point (e.g. "stop", "that's enough").
-4. At the end of the session, summarize: cards reviewed, rough accuracy, and mention they can check `/flashcard-trend` to see progress over time.
+4. At the end of the session, summarize: cards reviewed, rough accuracy, and mention they can check `/flashcard-results` to see progress over time.

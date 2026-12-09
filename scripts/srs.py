@@ -280,7 +280,7 @@ def cmd_list(args):
     print(json.dumps(out, indent=2))
 
 
-def cmd_trend(args):
+def cmd_results(args):
     if not os.path.exists(LOG_PATH):
         print(json.dumps({"days": []}))
         return
@@ -353,10 +353,10 @@ def main():
     sp = sub.add_parser("list")
     sp.set_defaults(func=cmd_list)
 
-    sp = sub.add_parser("trend")
+    sp = sub.add_parser("results")
     sp.add_argument("deck", nargs="?")
     sp.add_argument("--days", type=int, default=30)
-    sp.set_defaults(func=cmd_trend)
+    sp.set_defaults(func=cmd_results)
 
     args = p.parse_args()
     ensure_dirs()

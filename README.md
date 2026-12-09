@@ -35,11 +35,11 @@ The `H:` hint line is optional.
 
 ## Commands
 
-- `/fc-new-deck <name>` — create a deck
-- `/fc-add <deck>` — add cards conversationally
-- `/fc-quiz [deck]` — run a spaced-repetition quiz session (grades: again/hard/good/easy, with a % similarity check against your typed answer)
-- `/fc-list` — list decks with total/due counts
-- `/fc-trend [deck]` — see an ASCII chart of accuracy and review volume over time
+- `/flashcard-new-deck <name>` — create a deck
+- `/flashcard-add <deck>` — add cards conversationally
+- `/flashcard-quiz [deck]` — run a spaced-repetition quiz session (grades: again/hard/good/easy, with a % similarity check against your typed answer)
+- `/flashcard-list` — list decks with total/due counts
+- `/flashcard-trend [deck]` — see an ASCII chart of accuracy and review volume over time
 
 ## Trend data
 

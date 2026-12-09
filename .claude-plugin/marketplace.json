@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "flashcards",
+  "description": "Local marketplace for the flashcards plugin",
+  "owner": {
+    "name": "David Potter"
+  },
+  "plugins": [
+    {
+      "name": "flashcards",
+      "description": "Write, store, and quiz yourself on flashcards with SM-2 spaced repetition, hints, similarity-based self-grading, and progress trends.",
+      "source": "./"
+    }
+  ]
+}

@@ -27,5 +27,5 @@ The `H:` hint line is optional.
 
 ## Under the hood
 
-- `scripts/srs.py` - SM-2 scheduling, no external dependencies. Per-card state lives in `.flashcards/state/<topic>.json`; every review is logged to `.flashcards/state/review_log.jsonl`.
+- `scripts/srs.py` - Anki-style (SM-2) spaced repetition scheduling, no external dependencies. Per-card state lives in `.flashcards/state/<topic>.json`; every review is logged to `.flashcards/state/review_log.jsonl`.
 - `scripts/chart.py` - renders `srs.py results` output as an ASCII chart: `srs.py results spanish | chart.py --metric accuracy|reviews|avg_ease|hint_rate`

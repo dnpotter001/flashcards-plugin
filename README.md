@@ -7,11 +7,12 @@ with git.
 ## Layout
 
 All flashcard data lives under a `.flashcards/` folder (like `.git`) in whichever
-project directory you run the commands from:
+project directory you run the commands from. Each topic is one markdown file
+directly inside `.flashcards/`:
 
 ```
-.flashcards/decks/<deck>.md          human-readable cards (question / optional hint / answer)
-.flashcards/state/<deck>.json        per-card SM-2 scheduling state (ease, interval, due date)
+.flashcards/<topic>.md               human-readable cards for that topic (question / optional hint / answer)
+.flashcards/state/<topic>.json       per-card SM-2 scheduling state (ease, interval, due date)
 .flashcards/state/review_log.jsonl   append-only log of every review, for trend tracking
 scripts/srs.py                       parsing + SM-2 scheduler, no external dependencies
 commands/                            Claude Code slash commands that drive scripts/srs.py

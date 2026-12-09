@@ -2,10 +2,11 @@
 """Flashcard storage + SM-2 spaced repetition scheduler.
 
 All data lives under a project-local .flashcards/ folder (like .git), so it
-travels with whatever project you're studying alongside:
+travels with whatever project you're studying alongside. Each topic is a
+single markdown file directly under .flashcards/:
 
-    .flashcards/decks/<deck>.md       human-readable cards
-    .flashcards/state/<deck>.json     per-card SM-2 scheduling state
+    .flashcards/<topic>.md             human-readable cards for that topic
+    .flashcards/state/<topic>.json     per-card SM-2 scheduling state
     .flashcards/state/review_log.jsonl  append-only review history
 
 Deck markdown format:
@@ -40,7 +41,7 @@ elif os.path.isdir(PLUGIN_FC):
 else:
     FC_ROOT = CWD_FC
 
-DECKS_DIR = os.path.join(FC_ROOT, "decks")
+DECKS_DIR = FC_ROOT
 STATE_DIR = os.path.join(FC_ROOT, "state")
 LOG_PATH = os.path.join(STATE_DIR, "review_log.jsonl")
 

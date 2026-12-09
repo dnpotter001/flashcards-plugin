@@ -6,13 +6,19 @@ with git.
 
 ## Layout
 
+All flashcard data lives under a `.flashcards/` folder (like `.git`) in whichever
+project directory you run the commands from:
+
 ```
-decks/<deck>.md          human-readable cards (question / optional hint / answer)
-.state/<deck>.json        per-card SM-2 scheduling state (ease, interval, due date)
-.state/review_log.jsonl   append-only log of every review, for trend tracking
-scripts/srs.py            parsing + SM-2 scheduler, no external dependencies
-commands/                 Claude Code slash commands that drive scripts/srs.py
+.flashcards/decks/<deck>.md          human-readable cards (question / optional hint / answer)
+.flashcards/state/<deck>.json        per-card SM-2 scheduling state (ease, interval, due date)
+.flashcards/state/review_log.jsonl   append-only log of every review, for trend tracking
+scripts/srs.py                       parsing + SM-2 scheduler, no external dependencies
+commands/                            Claude Code slash commands that drive scripts/srs.py
 ```
+
+Run the commands from the project you want flashcards attached to — `.flashcards/`
+is created there, so each project keeps its own decks and progress.
 
 ## Card format
 

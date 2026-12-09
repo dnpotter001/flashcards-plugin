@@ -1,14 +1,22 @@
 #!/usr/bin/env python3
 """Flashcard storage + SM-2 spaced repetition scheduler.
 
-Decks are markdown files in decks/<deck>.md, e.g.:
+All data lives under a project-local .flashcards/ folder (like .git), so it
+travels with whatever project you're studying alongside:
+
+    .flashcards/decks/<deck>.md       human-readable cards
+    .flashcards/state/<deck>.json     per-card SM-2 scheduling state
+    .flashcards/state/review_log.jsonl  append-only review history
+
+Deck markdown format:
 
     <!-- id: a1b2c3d4 -->
     Q: What is the capital of France?
     A: Paris
 
-Per-card scheduling state lives in .state/<deck>.json (not hand-edited).
-Every review is also appended to .state/review_log.jsonl for trend analysis.
+.flashcards/ is resolved from the current working directory if it already
+exists there, so per-project flashcards take priority over the plugin's own
+bundled ones; otherwise it defaults to being created in the cwd.
 """
 import argparse
 import datetime
@@ -19,9 +27,21 @@ import re
 import sys
 import uuid
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DECKS_DIR = os.path.join(ROOT, "decks")
-STATE_DIR = os.path.join(ROOT, ".state")
+PLUGIN_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CWD = os.getcwd()
+
+CWD_FC = os.path.join(CWD, ".flashcards")
+PLUGIN_FC = os.path.join(PLUGIN_ROOT, ".flashcards")
+
+if os.path.isdir(CWD_FC):
+    FC_ROOT = CWD_FC
+elif os.path.isdir(PLUGIN_FC):
+    FC_ROOT = PLUGIN_FC
+else:
+    FC_ROOT = CWD_FC
+
+DECKS_DIR = os.path.join(FC_ROOT, "decks")
+STATE_DIR = os.path.join(FC_ROOT, "state")
 LOG_PATH = os.path.join(STATE_DIR, "review_log.jsonl")
 
 CARD_RE = re.compile(

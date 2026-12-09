@@ -1,0 +1,8 @@
+{
+  "name": "flashcards",
+  "version": "0.1.0",
+  "description": "Write, store, and quiz yourself on flashcards with SM-2 spaced repetition, hints, similarity-based self-grading, and progress trends.",
+  "author": {
+    "name": "David Potter"
+  }
+}

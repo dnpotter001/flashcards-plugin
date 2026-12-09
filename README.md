@@ -15,6 +15,7 @@ directly inside `.flashcards/`:
 .flashcards/state/<topic>.json       per-card SM-2 scheduling state (ease, interval, due date)
 .flashcards/state/review_log.jsonl   append-only log of every review, for trend tracking
 scripts/srs.py                       parsing + SM-2 scheduler, no external dependencies
+scripts/chart.py                     renders trend JSON as an ASCII chart in the terminal
 commands/                            Claude Code slash commands that drive scripts/srs.py
 ```
 
@@ -38,7 +39,25 @@ The `H:` hint line is optional.
 - `/flashcards-add <deck>` — add cards conversationally
 - `/flashcards-quiz [deck]` — run a spaced-repetition quiz session (grades: again/hard/good/easy, with a % similarity check against your typed answer)
 - `/flashcards-list` — list decks with total/due counts
-- `/flashcards-trend [deck]` — see accuracy and review volume over time
+- `/flashcards-trend [deck]` — see an ASCII chart of accuracy and review volume over time
+
+## Trend data
+
+`scripts/srs.py trend [deck]` prints a standard-structure JSON results file:
+
+```json
+{"days": [{"date": "2026-12-08", "reviews": 5, "accuracy": 80.0, "avg_ease": 2.5, "hints_used": 1, "hint_rate": 20.0}, ...]}
+```
+
+`hint_rate` is the % of that day's reviews where a hint was shown (passed via `--hint-used` on `review`).
+
+Pipe it into `scripts/chart.py` (or save it and pass `--file`) to render it as an ASCII bar chart:
+
+```
+python3 scripts/srs.py trend spanish | python3 scripts/chart.py
+python3 scripts/srs.py trend spanish | python3 scripts/chart.py --metric reviews
+python3 scripts/srs.py trend spanish | python3 scripts/chart.py --metric hint_rate
+```
 
 ## Scheduling
 

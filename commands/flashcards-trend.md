@@ -5,9 +5,11 @@ description: Show spaced-repetition progress over time (accuracy, volume, ease) 
 Run:
 
 ```
-python3 scripts/srs.py trend "$ARGUMENTS"
+python3 scripts/srs.py trend "$ARGUMENTS" | python3 scripts/chart.py
 ```
 
 (`$ARGUMENTS` is the deck name, or leave empty for all decks combined.)
 
-This returns a JSON array of daily buckets: `date`, `reviews`, `accuracy` (% graded "good"/"easy"), `avg_ease`. Present it as a compact table, oldest to newest, and call out the overall trend in one line (e.g. "accuracy climbing from 60% to 85% over the last 2 weeks" or "flat, mostly new cards so far"). Don't just dump the raw JSON.
+This prints an ASCII bar chart of daily accuracy straight to the terminal — show that output to the user as-is (it's already formatted for the terminal, don't reformat it into a table). Then add one line calling out the overall trend (e.g. "accuracy climbing from 60% to 85% over the last 2 weeks" or "flat, mostly new cards so far").
+
+If the user asks about review volume, ease, or how often they're needing hints, rerun with `--metric reviews`, `--metric avg_ease`, or `--metric hint_rate`.

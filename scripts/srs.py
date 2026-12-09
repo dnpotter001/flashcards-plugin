@@ -231,6 +231,7 @@ def cmd_review(args):
         "quality": q,
         "interval": interval,
         "ease": new_state["ease"],
+        "hint_used": bool(args.hint_used),
     })
 
     print(json.dumps({"id": args.card_id, **new_state}))
@@ -297,11 +298,13 @@ def cmd_trend(args):
     by_day = {}
     for e in entries:
         day = e["ts"][:10]
-        b = by_day.setdefault(day, {"date": day, "reviews": 0, "correct": 0, "ease_sum": 0.0})
+        b = by_day.setdefault(day, {"date": day, "reviews": 0, "correct": 0, "ease_sum": 0.0, "hints_used": 0})
         b["reviews"] += 1
         b["ease_sum"] += e["ease"]
         if e["quality"] >= 3:
             b["correct"] += 1
+        if e.get("hint_used"):
+            b["hints_used"] += 1
 
     days = sorted(by_day.values(), key=lambda b: b["date"])
     if args.days:
@@ -309,6 +312,7 @@ def cmd_trend(args):
     for b in days:
         b["accuracy"] = round(100 * b["correct"] / b["reviews"], 1) if b["reviews"] else 0.0
         b["avg_ease"] = round(b["ease_sum"] / b["reviews"], 3) if b["reviews"] else 0.0
+        b["hint_rate"] = round(100 * b["hints_used"] / b["reviews"], 1) if b["reviews"] else 0.0
         del b["ease_sum"]
 
     print(json.dumps({"days": days}, indent=2))
@@ -338,6 +342,7 @@ def main():
     sp.add_argument("deck")
     sp.add_argument("card_id")
     sp.add_argument("grade", choices=list(GRADE_TO_QUALITY))
+    sp.add_argument("--hint-used", action="store_true", help="mark that the hint was shown before answering")
     sp.set_defaults(func=cmd_review)
 
     sp = sub.add_parser("check", help="reads {\"answer\":..} JSON from stdin, returns % similarity")

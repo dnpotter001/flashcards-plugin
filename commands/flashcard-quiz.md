@@ -23,12 +23,12 @@ This returns JSON with `due`, `hint`, `last` already filtered to cards due today
      EOF
      ```
 
-     This returns `similarity` (0-100%), a `suggested_grade`, and the `correct_answer`.
-   - Reveal the correct answer and the similarity %. Use `suggested_grade` automatically — don't ask the user to pick or confirm a grade, that's the whole point of the similarity check.
+     This returns `similarity` (0-100%), a `grade` (`"correct"` or `"incorrect"`, decided automatically from the similarity threshold), and the `correct_answer`.
+   - Reveal the correct answer and whether it was marked correct. There is no grading decision to make or ask about — the script already decided.
    - Record the result, adding `--hint-used` if a hint was shown for this card:
 
      ```
-     python3 scripts/srs.py review "<deck>" "<card_id>" <suggested_grade> --hint-used
+     python3 scripts/srs.py review "<deck>" "<card_id>" <grade> --hint-used
      ```
 
 3. After each card, continue to the next due card automatically. Let the user quit early at any point (e.g. "stop", "that's enough").

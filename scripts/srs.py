@@ -53,7 +53,8 @@ CARD_RE = re.compile(
     re.DOTALL,
 )
 
-GRADE_TO_QUALITY = {"again": 1, "hard": 3, "good": 4, "easy": 5}
+GRADE_TO_QUALITY = {"incorrect": 1, "correct": 4}
+CORRECT_THRESHOLD = 70.0
 
 today = lambda: datetime.date.today().isoformat()
 
@@ -254,17 +255,10 @@ def cmd_check(args):
         None, _normalize(user_answer), _normalize(card["answer"])
     ).ratio()
     similarity = round(ratio * 100, 1)
-    if similarity >= 85:
-        suggested_grade = "easy"
-    elif similarity >= 60:
-        suggested_grade = "good"
-    elif similarity >= 30:
-        suggested_grade = "hard"
-    else:
-        suggested_grade = "again"
+    grade = "correct" if similarity >= CORRECT_THRESHOLD else "incorrect"
     print(json.dumps({
         "similarity": similarity,
-        "suggested_grade": suggested_grade,
+        "grade": grade,
         "correct_answer": card["answer"],
         "hint": card["hint"],
     }))
